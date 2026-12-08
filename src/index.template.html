@@ -97,109 +97,6 @@
             <h2>Damage calculator</h2>
             <span class="nz-muted">The full run &amp; bun calc. Its move buttons now live in the turn row above.</span>
         </div>
-    <section class="nz-teams" aria-label="Teams">
-        <div class="nz-team nz-team-you">
-            <div class="nz-team-head"><p class="nz-ov">Your box</p><span class="nz-muted nz-small">Click to load as your side &middot; drag between rows</span></div>
-        <div aria-label="trainer-poks" role="region">
-            <fieldset class="poke-info" id="trainer-mons">
-                <legend align="center">Team/Box</legend>
-                <div>
-                    <legend class="dropzone" align="center">Team</legend>
-                    <div id="team-poke-list" class="box-poke dropzone">
-                    </div>
-                </div>
-                <hr>
-                <div>
-                    <legend class="dropzone" align="center">Box</legend>
-                    <div id="box-poke-list" class="box-poke dropzone">
-                    </div>
-                </div>
-                <div>
-                    <legend class="dropzone" align="center">Box 2</legend>
-                    <div id="box-poke-list2" class="box-poke dropzone">
-                    </div>
-                </div>
-                <details class="nz-box-tools">
-                    <summary>Trash and color codes</summary>
-                <hr>
-                <div>
-                    <legend align="center">Color Codes</legend>
-                    <button id="show-cc">Show</button>
-                    <button id="hide-cc" hidden>Hide</button>
-                    <button id="refr-cc" hidden>Refresh</button>
-                    <button id="info-cc" hidden>Color Code Explanation</button>
-                    <div id="info-cc-field" class="info-paragraph" hidden>
-                        <h5>Speed Borders</h5>
-                        <b class="mon-speed-F">Blue</b> Outspeeds
-                        <b class="mon-speed-T">Purple</b> Speed Tie
-                        <b class="mon-speed-S">Black</b> Slower
-                        <h5>OHKO Colors</h5>
-                        <b class="mon-dmg-WMO">Hard Counter</b> (Gets 4HKO'd at worse and may OHKO)
-                        <br>
-                        <b class="mon-dmg-W">Walls</b> (Gets 4HKO'd at worse and does more damage)
-                        <br>
-                        <b class="mon-dmg-1">Always OHKOs</b>
-                        <br>
-                        <b class="mon-dmg-2">Might OHKO</b>
-                        <br>
-                        <b class="mon-dmg-3">Might get OHKO'd</b>
-                        <br>
-                        <b class="mon-dmg-4">Always gets OHKO'd</b>
-                        <br>
-                        <b class="mon-dmg-14">Both sides OHKO each other</b>
-                        <br>
-                        <b class="mon-dmg-23">Both sides might OHKO each other</b>
-                        <br>
-                        <b class="mon-dmg-13">Always OHKOs but may get OHKO'd</b>
-                        <br>
-                        <b class="mon-dmg-24">Might OHKO but always gets OHKO'd</b>
-                        <p>
-                            Note: Color coding is intended to help, though some caveats and quirks are missed
-                        </p>
-                    </div>
-                    <div id ="cc-sets" hidden>
-                        <input type="checkbox" name="cc-spe-border" id="cc-spe-border" checked>speed border
-                        <input type="checkbox" name="cc-ohko-color" id="cc-ohko-color" checked>OHKO color
-                        <input type="checkbox" name="cc-auto-refr" id="cc-auto-refr" autocomplete="off">auto-refresh
-                        <input min="1" max="5" type="range" name="cc-spe-width" id="cc-spe-width">Speed Border width
-                    </div>
-                </div>
-                <hr>
-                <div>
-                    <legend class="dropzone" align="center">Trash</legend>
-                    <div id="trash-box" class="box-poke dropzone" data-placeholder="">
-                        
-                    </div>
-                    <button class="deadzone" id="trash-pok">Remove Pokémon from the trash</button>
-                    <button class="deadzone" id="clearSets">Remove Pokémon from all boxes</button>
-                </div>
-                            </details>
-            </fieldset>
-        </div>
-        </div>
-        <div class="nz-team nz-team-foe">
-            <div class="nz-team-head"><p class="nz-ov" id="nz-foe-title">Opponent&rsquo;s team</p><span class="nz-muted nz-small">Click to load as the opponent</span></div>
-        <div aria-label="trainer-poks" role="region">
-            <fieldset class="poke-info" id="trainer-mons">
-                <legend align="center"> OPPOSING TEAM</legend>
-                <div class="trainer-poks">
-                    <div id="trainer-pok-list-opposing" class="trainer-pok-list-opposing dropzone calc-trigger">
-                    </div>
-                    <div id="trainer-pok-list-opposing2" class="dropzone calc-trigger" 
-                    data-placeholder=" For doubles you can drag & drop the opposing pokemons here,
-                     only the first one off each row will be calculated against. Top left always top calc and Bot left always bot calc" hidden>
-                    </div>
-                </div>
-                <!--hr>
-                <button id="set-double-opp">Set in doubles</button-->
-                <hr>
-                <button type="button" id="previous-trainer"> Previous Trainer</button>
-                <button type="button" id="next-trainer"> Next Trainer</button>
-                <button type="button" id="reset-trainer">Truck</button>
-            </fieldset>
-        </div>
-        </div>
-    </section>
     <div aria-label="Settings" role="region">
         <span class="title-text nz-sr">Damage calculator settings</span>
         <span class="genSelection" aria-labelledby="selectGenInstruction" role="radiogroup" title="Select the generation.">
@@ -1231,23 +1128,6 @@
                 </table>
             </fieldset>
         </div>
-        <div aria-label="Import team" role="region">
-            <fieldset class="note-button">
-                <legend align="center">Note</legend>
-                <button id="open-note">Open Notes</button>
-            </fieldset>
-        </div>
-        <div aria-label="Import team" role="region">
-            <fieldset class="poke-import">
-                <legend align="center">Import / Export</legend>
-                <div id="import-1_wrapper" class="dataTables_wrapper no-footer">
-                    <form class="import-team">
-                        <textarea class="import-team-text"></textarea>
-                        <!--<button style='position:absolute' class='bs-btn bs-btn-default'>Import</button>-->
-                    </form>
-                </div>
-            </fieldset>
-        </div>
     </div>
     <div class="panel">
         <div aria-label="Pok&eacute;mon 2" role="region">
@@ -1790,6 +1670,128 @@
         </button>
     </div>
     </div>
+    <section class="nz-teams" aria-label="Teams">
+        <div class="nz-team nz-team-you">
+            <div class="nz-team-head"><p class="nz-ov">Your box</p><span class="nz-muted nz-small">Click to load as your side &middot; drag between rows</span></div>
+        <div aria-label="trainer-poks" role="region">
+            <fieldset class="poke-info" id="trainer-mons">
+                <legend align="center">Team/Box</legend>
+                <div>
+                    <legend class="dropzone" align="center">Team</legend>
+                    <div id="team-poke-list" class="box-poke dropzone">
+                    </div>
+                </div>
+                <hr>
+                <div>
+                    <legend class="dropzone" align="center">Box</legend>
+                    <div id="box-poke-list" class="box-poke dropzone">
+                    </div>
+                </div>
+                <div>
+                    <legend class="dropzone" align="center">Box 2</legend>
+                    <div id="box-poke-list2" class="box-poke dropzone">
+                    </div>
+                </div>
+                <details class="nz-box-tools">
+                    <summary>Trash and color codes</summary>
+                <hr>
+                <div>
+                    <legend align="center">Color Codes</legend>
+                    <button id="show-cc">Show</button>
+                    <button id="hide-cc" hidden>Hide</button>
+                    <button id="refr-cc" hidden>Refresh</button>
+                    <button id="info-cc" hidden>Color Code Explanation</button>
+                    <div id="info-cc-field" class="info-paragraph" hidden>
+                        <h5>Speed Borders</h5>
+                        <b class="mon-speed-F">Blue</b> Outspeeds
+                        <b class="mon-speed-T">Purple</b> Speed Tie
+                        <b class="mon-speed-S">Black</b> Slower
+                        <h5>OHKO Colors</h5>
+                        <b class="mon-dmg-WMO">Hard Counter</b> (Gets 4HKO'd at worse and may OHKO)
+                        <br>
+                        <b class="mon-dmg-W">Walls</b> (Gets 4HKO'd at worse and does more damage)
+                        <br>
+                        <b class="mon-dmg-1">Always OHKOs</b>
+                        <br>
+                        <b class="mon-dmg-2">Might OHKO</b>
+                        <br>
+                        <b class="mon-dmg-3">Might get OHKO'd</b>
+                        <br>
+                        <b class="mon-dmg-4">Always gets OHKO'd</b>
+                        <br>
+                        <b class="mon-dmg-14">Both sides OHKO each other</b>
+                        <br>
+                        <b class="mon-dmg-23">Both sides might OHKO each other</b>
+                        <br>
+                        <b class="mon-dmg-13">Always OHKOs but may get OHKO'd</b>
+                        <br>
+                        <b class="mon-dmg-24">Might OHKO but always gets OHKO'd</b>
+                        <p>
+                            Note: Color coding is intended to help, though some caveats and quirks are missed
+                        </p>
+                    </div>
+                    <div id ="cc-sets" hidden>
+                        <input type="checkbox" name="cc-spe-border" id="cc-spe-border" checked>speed border
+                        <input type="checkbox" name="cc-ohko-color" id="cc-ohko-color" checked>OHKO color
+                        <input type="checkbox" name="cc-auto-refr" id="cc-auto-refr" autocomplete="off">auto-refresh
+                        <input min="1" max="5" type="range" name="cc-spe-width" id="cc-spe-width">Speed Border width
+                    </div>
+                </div>
+                <hr>
+                <div>
+                    <legend class="dropzone" align="center">Trash</legend>
+                    <div id="trash-box" class="box-poke dropzone" data-placeholder="">
+                        
+                    </div>
+                    <button class="deadzone" id="trash-pok">Remove Pokémon from the trash</button>
+                    <button class="deadzone" id="clearSets">Remove Pokémon from all boxes</button>
+                </div>
+                            </details>
+            </fieldset>
+        </div>
+        </div>
+        <div class="nz-team-mid">
+        <div aria-label="Import team" role="region">
+            <fieldset class="note-button">
+                <legend align="center">Note</legend>
+                <button id="open-note">Open Notes</button>
+            </fieldset>
+        </div>
+        <div aria-label="Import team" role="region">
+            <fieldset class="poke-import">
+                <legend align="center">Import / Export</legend>
+                <div id="import-1_wrapper" class="dataTables_wrapper no-footer">
+                    <form class="import-team">
+                        <textarea class="import-team-text"></textarea>
+                        <!--<button style='position:absolute' class='bs-btn bs-btn-default'>Import</button>-->
+                    </form>
+                </div>
+            </fieldset>
+        </div>
+        </div>
+        <div class="nz-team nz-team-foe">
+            <div class="nz-team-head"><p class="nz-ov" id="nz-foe-title">Opponent&rsquo;s team</p><span class="nz-muted nz-small">Click to load as the opponent</span></div>
+        <div aria-label="trainer-poks" role="region">
+            <fieldset class="poke-info" id="trainer-mons">
+                <legend align="center"> OPPOSING TEAM</legend>
+                <div class="trainer-poks">
+                    <div id="trainer-pok-list-opposing" class="trainer-pok-list-opposing dropzone calc-trigger">
+                    </div>
+                    <div id="trainer-pok-list-opposing2" class="dropzone calc-trigger" 
+                    data-placeholder=" For doubles you can drag & drop the opposing pokemons here,
+                     only the first one off each row will be calculated against. Top left always top calc and Bot left always bot calc" hidden>
+                    </div>
+                </div>
+                <!--hr>
+                <button id="set-double-opp">Set in doubles</button-->
+                <hr>
+                <button type="button" id="previous-trainer"> Previous Trainer</button>
+                <button type="button" id="next-trainer"> Next Trainer</button>
+                <button type="button" id="reset-trainer">Truck</button>
+            </fieldset>
+        </div>
+        </div>
+    </section>
     </section>
     <div id="item-box-frame" class="box-frame" hidden>
         <div class="box-frame-header" data-x="500"data-y="500">
