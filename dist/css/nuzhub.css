@@ -1,0 +1,316 @@
+/*
+ * Nuzhub Risk theme. Loaded after the calc's own CSS so it wins.
+ * Colors, type, radii and shadows come from the Nuzhub design system (dark theme).
+ */
+:root {
+	--nz-canvas: #0b1310;
+	--nz-surface: #121c18;
+	--nz-raised: #18251f;
+	--nz-sunken: #0e1714;
+	--nz-hover: #1c2a24;
+	--nz-ink: #e6efea;
+	--nz-muted: #9fb2a9;
+	--nz-subtle: #7f948a;
+	--nz-line: #24332c;
+	--nz-line-strong: #5f756b;
+	--nz-emerald: #3dcc90;
+	--nz-emerald-strong: #6fdcae;
+	--nz-emerald-soft: #123a2c;
+	--nz-on-emerald: #03231a;
+	--nz-danger: #ff8a80;
+	--nz-danger-soft: #3d1513;
+	--nz-warning: #ffb35c;
+	--nz-warning-soft: #3a2408;
+	--nz-info: #8cb8ff;
+	--nz-info-soft: #13264a;
+	--nz-fainted: #5a1520;
+	--nz-fainted-ink: #ffd0d6;
+	--nz-shadow-1: inset 0 1px 0 rgba(255, 255, 255, .04), 0 1px 2px rgba(0, 0, 0, .5);
+	--nz-shadow-3: inset 0 1px 0 rgba(255, 255, 255, .07), 0 12px 32px rgba(0, 0, 0, .6);
+	--nz-font: "Plus Jakarta Sans", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+	/* the calc's own dark-theme variables, mapped onto Nuzhub colors */
+	--text: var(--nz-ink);
+	--background: var(--nz-sunken);
+	--button-hover: var(--nz-hover);
+	--button-selected: var(--nz-emerald-soft);
+	--fieldset-color: var(--nz-raised) !important;
+	--column-1: var(--nz-raised);
+}
+
+/* the calc toggles a lot of things with the hidden attribute: never let a display rule undo it */
+.nz [hidden], .nz .hide { display: none !important; }
+
+html, body.nz {
+	background: var(--nz-canvas);
+	color: var(--nz-ink);
+	font: 400 13px/18px var(--nz-font);
+	font-variant-numeric: tabular-nums;
+	-webkit-font-smoothing: antialiased;
+	min-width: 1180px;
+	color-scheme: dark;
+}
+.nz button, .nz input, .nz select, .nz textarea { font-family: var(--nz-font); }
+.nz a { color: var(--nz-emerald-strong); }
+.nz a:hover { color: #7ff0c0; }
+.nz :focus-visible { outline: 2px solid var(--nz-info); outline-offset: 2px; }
+
+/* ---------- shared pieces ---------- */
+.nz-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nz-muted { color: var(--nz-muted); }
+.nz-small { font: 500 11px/14px var(--nz-font); }
+.nz-cap { font: 500 12px/16px var(--nz-font); }
+.nz-ov { font: 700 11px/16px var(--nz-font); letter-spacing: .08em; text-transform: uppercase; color: var(--nz-muted); margin: 0; }
+.nz-card { background: var(--nz-surface); border: 1px solid var(--nz-line); border-radius: 18px; box-shadow: var(--nz-shadow-1); }
+.nz h2 { margin: 0; font: 700 15px/20px var(--nz-font); color: var(--nz-ink); }
+.nz-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.nz-btn {
+	font: 600 13px/16px var(--nz-font); color: var(--nz-ink); background: var(--nz-surface);
+	border: 1px solid var(--nz-line-strong); border-radius: 8px; min-height: 32px; padding: 0 12px;
+	cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.nz-btn:hover { background: var(--nz-hover); }
+.nz-btn-sunken { background: var(--nz-sunken); }
+.nz-btn-primary { background: var(--nz-emerald); border-color: var(--nz-emerald); color: var(--nz-on-emerald); }
+.nz-btn-primary:hover { background: var(--nz-emerald-strong); }
+.nz-chip { display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border-radius: 999px; font: 600 12px/22px var(--nz-font); white-space: nowrap; }
+.nz-risk-lo { background: var(--nz-emerald-soft); color: var(--nz-emerald-strong); }
+.nz-risk-md { background: var(--nz-warning-soft); color: var(--nz-warning); }
+.nz-risk-hi { background: var(--nz-danger-soft); color: var(--nz-danger); }
+.nz-ink-good { color: var(--nz-emerald-strong); }
+.nz-ink-bad { color: var(--nz-danger); }
+.nz select, .nz-select {
+	min-height: 32px; padding: 0 8px; border: 1px solid var(--nz-line-strong); border-radius: 8px;
+	background: var(--nz-sunken); color: var(--nz-ink); font: 600 13px/16px var(--nz-font);
+}
+
+/* ---------- header ---------- */
+.nz-header {
+	display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 24px;
+	background: var(--nz-surface); border-bottom: 1px solid var(--nz-line);
+}
+.nz .nz-wordmark { font: 800 17px/24px var(--nz-font); letter-spacing: -.02em; color: var(--nz-emerald); text-decoration: none; }
+.nz .nz-wordmark span { color: var(--nz-ink); }
+.nz-nav { display: flex; gap: 4px; }
+.nz .nz-nav a { padding: 0 12px; border-radius: 999px; color: var(--nz-muted); font: 600 13px/32px var(--nz-font); text-decoration: none; }
+.nz .nz-nav a[aria-current="page"] { background: var(--nz-emerald-soft); color: var(--nz-emerald-strong); }
+.nz .nz-nav a:hover { color: var(--nz-ink); }
+.nz-header-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* ---------- page column ---------- */
+.nz .wrapper.nz-main {
+	max-width: 1360px; margin: 0 auto; padding: 16px 24px 40px; box-sizing: border-box;
+	display: flex; flex-direction: column; gap: 16px;
+}
+
+/* ---------- fight bar ---------- */
+.nz-fight { padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; position: relative; }
+.nz-fight-pick { display: flex; flex-direction: column; gap: 2px; min-width: 240px; }
+.nz-fight-pick select { font: 700 15px/20px var(--nz-font); padding: 0 12px; max-width: 340px; }
+.nz-vr { width: 1px; align-self: stretch; background: var(--nz-line); }
+.nz-stat { display: flex; flex-direction: column; gap: 2px; }
+.nz-big { font: 800 28px/32px var(--nz-font); letter-spacing: -.01em; }
+.nz-deaths { display: flex; flex-direction: column; gap: 6px; flex: 1 1 320px; }
+.nz-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.nz-chips .nz-chip { background: var(--nz-raised); border: 1px solid var(--nz-line); padding-left: 2px; }
+.nz-chips img { width: 24px; height: 24px; object-fit: contain; image-rendering: pixelated; }
+.nz-linepick { display: flex; flex-direction: column; gap: 4px; }
+.nz-preview {
+	position: absolute; top: -9px; right: 16px; padding: 0 8px; border-radius: 999px;
+	background: var(--nz-info-soft); color: var(--nz-info); border: 1px solid #2b4a80; font: 700 10px/16px var(--nz-font);
+	letter-spacing: .06em; text-transform: uppercase;
+}
+
+/* ---------- timeline ---------- */
+.nz-plan { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+.nz-plan-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.nz-plan-actions { margin-left: auto; display: flex; gap: 8px; }
+.nz-track-wrap { position: relative; }
+.nz-track { display: flex; align-items: stretch; overflow-x: auto; padding: 2px 2px 6px; }
+.nz-turn-cell { display: flex; align-items: center; flex: none; }
+.nz-turn {
+	width: 196px; box-sizing: border-box; padding: 8px 10px; border-radius: 12px; background: var(--nz-raised);
+	border: 1px solid var(--nz-line); display: flex; flex-direction: column; gap: 6px; cursor: default;
+}
+.nz-turn:hover, .nz-turn:focus-visible { border-color: var(--nz-info); box-shadow: 0 0 0 1px var(--nz-info); }
+.nz-turn.nz-new { border-color: var(--nz-emerald); }
+.nz-turn-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.nz-turn-title { font: 700 13px/16px var(--nz-font); }
+.nz-hprow { display: flex; align-items: center; gap: 6px; }
+.nz-hprow img { width: 24px; height: 24px; object-fit: contain; flex: none; image-rendering: pixelated; }
+.nz-hp { height: 6px; background: var(--nz-sunken); border-radius: 999px; overflow: hidden; flex: 1; }
+.nz-hp > div { height: 100%; }
+.nz-hppct { width: 32px; text-align: right; font: 500 11px/14px var(--nz-font); color: var(--nz-muted); }
+.nz-turn-moves { font: 500 11px/14px var(--nz-font); color: var(--nz-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nz-turn-result { font: 600 12px/16px var(--nz-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nz-arrow { width: 20px; height: 20px; margin: 0 2px; stroke: var(--nz-line-strong); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.nz-next {
+	width: 270px; flex: none; box-sizing: border-box; padding: 8px 10px; border-radius: 12px;
+	border: 1px dashed var(--nz-info); background: var(--nz-sunken); display: flex; flex-direction: column; gap: 6px;
+}
+.nz-next-ai { display: flex; flex-direction: column; gap: 3px; }
+.nz-next-ai select { min-height: 28px; border-color: var(--nz-info); background: var(--nz-info-soft); font: 600 12px/16px var(--nz-font); }
+.nz-next-ko { font: 600 12px/16px var(--nz-font); }
+.nz-tip {
+	position: absolute; z-index: 20; width: 320px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px;
+	background: var(--nz-raised); border: 1px solid var(--nz-line-strong); box-shadow: var(--nz-shadow-3);
+	display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+}
+.nz-tip[hidden] { display: none; }
+.nz-tip::before {
+	content: ""; position: absolute; top: -7px; left: var(--nz-tip-arrow, 90px); width: 12px; height: 12px; background: var(--nz-raised);
+	border-left: 1px solid var(--nz-line-strong); border-top: 1px solid var(--nz-line-strong); transform: rotate(45deg);
+}
+.nz-tip-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font: 700 13px/18px var(--nz-font); }
+.nz-tip-row { display: flex; align-items: center; gap: 8px; }
+.nz-tip-row > span:first-child { width: 112px; font: 600 12px/16px var(--nz-font); }
+.nz-tip-row .nz-hp { height: 4px; }
+.nz-tip-row > span:last-child { width: 40px; text-align: right; font: 700 12px/16px var(--nz-font); }
+
+/* ---------- turn row ---------- */
+.nz-turnrow { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--nz-line); }
+.nz-turnrow-who { display: flex; align-items: center; gap: 6px; }
+.nz-turnrow-who img { width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; }
+.nz-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.nz-pill {
+	display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 6px 0 12px; border-radius: 999px;
+	background: var(--nz-surface); border: 1px solid var(--nz-line); color: var(--nz-ink); font: 600 13px/16px var(--nz-font); cursor: pointer;
+}
+.nz-pill:hover { background: var(--nz-hover); }
+.nz-pill[aria-pressed="true"] { background: var(--nz-emerald-soft); border-color: var(--nz-emerald); }
+.nz-pill .nz-dmg { color: var(--nz-muted); font-weight: 500; }
+.nz-pill .nz-chip { padding: 0 6px; line-height: 20px; }
+.nz-switch { display: flex; align-items: center; gap: 6px; }
+#nz-lock { margin-left: auto; }
+
+/* the calc's original move strip stays in the page (the calc reads and writes it) but is out of sight */
+.nz .nz-legacy-strip { position: absolute !important; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- calc card ---------- */
+.nz-calc { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.nz-calc-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.nz-calc > div[aria-label="Settings"] { display: flex; align-items: center; gap: 8px; }
+.nz #screen-calc { font: 600 12px/16px var(--nz-font); color: var(--nz-muted); background: transparent; border: 1px solid var(--nz-line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+.nz #screen-calc:hover { color: var(--nz-ink); background: var(--nz-hover); }
+.nz .main-result-group { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--nz-sunken); border: 1px solid var(--nz-line); }
+.nz .big-text { margin: 0; font: 600 13px/18px var(--nz-font); }
+.nz .small-text { font: 500 12px/16px var(--nz-font); color: var(--nz-muted); }
+.nz #tooltipText { background: var(--nz-emerald); color: var(--nz-on-emerald); }
+
+.nz-panels { display: flex; align-items: flex-start; justify-content: center; gap: 12px; }
+.nz-panels > .panel { float: none; display: block; }
+.nz-panels .side-pannel { align-self: stretch; }
+
+/* calc internals: keep their layout, swap the skin */
+.nz fieldset {
+	float: none; background: var(--nz-raised) !important; border: 1px solid var(--nz-line); border-radius: 12px;
+	padding: 10px 12px; margin: 0 0 8px; box-sizing: border-box; font-size: 10pt; line-height: 18px;
+}
+.nz legend {
+	font: 700 11px/16px var(--nz-font); letter-spacing: .08em; text-transform: uppercase; color: var(--nz-muted);
+	text-align: left; padding: 0 6px; border: 0; width: auto; margin: 0; display: flex; align-items: center; gap: 6px;
+}
+.nz legend img { max-height: 40px; image-rendering: pixelated; }
+.nz .poke-info input, .nz .field-info input, .nz fieldset select, .nz textarea,
+.nz .poke-info input:not([type]), .nz .poke-info input[type="text"], .nz .poke-info input[type="number"] {
+	background: var(--nz-sunken); color: var(--nz-ink); border: 1px solid var(--nz-line); border-radius: 6px;
+	font: 500 12px/16px var(--nz-font); min-height: 22px; padding: 1px 2px; box-sizing: border-box;
+}
+.nz fieldset select { min-height: 24px; padding: 0 2px; }
+.nz .poke-info { width: 32em; }
+.nz .poke-info .move-type, .nz .poke-info .move-cat, .nz .poke-info .move-hits { font-size: 11px; padding: 0 1px; }
+.nz .poke-info label, .nz .field-info label { color: var(--nz-muted); }
+.nz .poke-info th, .nz .field-info th { color: var(--nz-muted); font-weight: 600; }
+.nz .info-group { margin: 8px 0; }
+.nz .btn {
+	background: var(--nz-surface); color: var(--nz-ink); border: 1px solid var(--nz-line); font: 600 12px/16px var(--nz-font); padding: 3px 4px;
+}
+.nz .btn:hover, .nz .visually-hidden:focus + .btn { background: var(--nz-hover); border-color: var(--nz-line-strong); }
+.nz .visually-hidden:checked + .btn { background: var(--nz-emerald-soft); color: var(--nz-emerald-strong); border-color: var(--nz-emerald); font-weight: 700; }
+.nz .locked-move:checked + .btn { background: var(--nz-warning-soft); color: var(--nz-warning); }
+.nz .visually-hidden:disabled + .btn { color: var(--nz-subtle); }
+.nz fieldset button:not(.nz-btn), .nz #sets button, .nz .credits button {
+	font: 600 12px/16px var(--nz-font); color: var(--nz-ink); background: var(--nz-surface); border: 1px solid var(--nz-line-strong);
+	border-radius: 8px; padding: 4px 10px; cursor: pointer;
+}
+.nz fieldset button:not(.nz-btn):hover { background: var(--nz-hover); }
+.nz .deadzone:hover { background: var(--nz-danger-soft) !important; color: var(--nz-danger); border-color: var(--nz-danger) !important; }
+.nz .hpbar { border-radius: 999px; }
+
+/* select2 (the species, item and move pickers) */
+.nz .select2-container .select2-choice {
+	background: var(--nz-sunken) !important; background-image: none !important; color: var(--nz-ink);
+	border: 1px solid var(--nz-line-strong); border-radius: 8px; box-shadow: none; font: 600 12px/26px var(--nz-font); height: 28px;
+}
+.nz .select2-container .select2-choice .select2-arrow { background: transparent !important; background-image: none !important; border-left: 0; }
+.nz .small-select.select2-container .select2-choice { height: 22px; line-height: 20px; border-color: var(--nz-line); border-radius: 6px; }
+.nz .select2-drop, .nz .select2-results, .nz .select2-search { background: var(--nz-raised); color: var(--nz-ink); border-color: var(--nz-line-strong); }
+.nz .select2-search input { background-color: var(--nz-sunken) !important; color: var(--nz-ink); border-color: var(--nz-line-strong); }
+.nz .select2-results .select2-highlighted { background: var(--nz-emerald-soft); color: var(--nz-emerald-strong); }
+.nz .select2-results .select2-result-label { font: 500 12px/16px var(--nz-font); }
+.nz .select2-results li.select2-result-with-children > .select2-result-label { color: var(--nz-muted); font-weight: 700; }
+
+/* ---------- teams ---------- */
+.nz-teams { display: flex; gap: 16px; align-items: flex-start; }
+.nz-team { flex: 1 1 0; min-width: 0; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.nz-team-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.nz-team fieldset.poke-info { width: auto; background: transparent !important; border: 0; padding: 0; margin: 0; }
+.nz-team fieldset.poke-info > legend:first-child { display: none; }
+.nz-team legend.dropzone { margin: 6px 0 4px; }
+.nz-team hr { border: 0; border-top: 1px solid var(--nz-line); margin: 10px 0; }
+.nz .box-poke, .nz #trainer-pok-list-opposing, .nz #trainer-pok-list-opposing2 {
+	display: flex; flex-wrap: wrap; gap: 6px; min-height: 56px; padding: 6px; border-radius: 12px;
+	background: var(--nz-sunken); border: 1px dashed var(--nz-line);
+}
+.nz .trainer-pok, .nz .opposite-pok {
+	width: 64px; height: 64px; margin: 0; padding: 4px; box-sizing: border-box; object-fit: contain; cursor: pointer;
+	border-radius: 12px; background: var(--nz-surface); border: 1px solid var(--nz-line); image-rendering: pixelated;
+}
+.nz .trainer-pok:hover, .nz .opposite-pok:hover { outline: 2px solid var(--nz-emerald); outline-offset: 0; background: var(--nz-hover); }
+.nz .nz-current-mon { border-color: var(--nz-emerald) !important; background: var(--nz-emerald-soft) !important; }
+.nz .over { background: var(--nz-hover); }
+.nz .dropzone::before { color: var(--nz-subtle); }
+.nz-team-foe .trainer-poks + hr + button, .nz-team-foe button { margin-right: 6px; }
+.nz .info-paragraph { color: var(--nz-ink); }
+
+/* ---------- footer credits ---------- */
+.nz .credits { max-width: 1360px; padding: 8px 24px 40px; box-sizing: border-box; color: var(--nz-muted); font: 500 12px/18px var(--nz-font); }
+.nz .credits ul { padding-left: 18px; }
+.nz .credits br { display: none; }
+.nz #sets { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.nz #dark-theme-toggle { display: none; }
+
+/* draggable calc windows */
+.nz .box-frame { background: var(--nz-raised) !important; border: 1px solid var(--nz-line-strong); border-radius: 12px; box-shadow: var(--nz-shadow-3); }
+
+/* ---------- whiteboard view ---------- */
+.nz-wb { position: fixed; inset: 0; z-index: 100; background: var(--nz-canvas); overflow: auto; }
+.nz-wb[hidden] { display: none; }
+.nz-wb-inner { min-height: 100%; display: flex; flex-direction: column; }
+.nz-wb-inner > section, .nz-wb-legend { margin: 12px 24px 0; }
+.nz-wb-lines { padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.nz-wb-line {
+	min-height: 44px; padding: 6px 12px; border-radius: 12px; background: var(--nz-raised); border: 1px solid var(--nz-line);
+	display: inline-flex; align-items: center; gap: 10px; color: var(--nz-ink); cursor: pointer; font-family: var(--nz-font);
+}
+.nz-wb-line[aria-pressed="true"] { background: var(--nz-info-soft); border-color: var(--nz-info); }
+.nz-wb-line .nz-dot { width: 10px; height: 10px; border-radius: 999px; }
+.nz-wb-line b { display: block; font: 700 13px/16px var(--nz-font); text-align: left; }
+.nz-wb-line small { display: block; font: 500 12px/16px var(--nz-font); color: var(--nz-muted); text-align: left; }
+.nz-board {
+	position: relative; height: 680px; border-radius: 18px; border: 1px solid var(--nz-line); overflow: hidden; cursor: grab;
+	background-color: var(--nz-sunken); background-image: radial-gradient(var(--nz-line) 1px, transparent 1px); background-size: 20px 20px;
+}
+.nz-board.nz-dragging { cursor: grabbing; }
+.nz-board-canvas { position: absolute; left: 0; top: 0; width: 1400px; height: 700px; }
+.nz-wire { position: absolute; border-radius: 2px; }
+.nz-node { position: absolute; width: 200px; height: 140px; box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
+.nz-node.nz-dead { background: var(--nz-fainted); border: 2px solid var(--nz-danger); }
+.nz-node.nz-dead .nz-turn-result { color: var(--nz-fainted-ink); }
+.nz-node.nz-win { border: 2px solid var(--nz-emerald); }
+.nz-node-label { position: absolute; }
+.nz-board-zoom { position: absolute; left: 16px; bottom: 16px; padding: 8px 12px; border-radius: 12px; background: var(--nz-raised); }
+.nz-wb-legend { display: flex; flex-wrap: wrap; gap: 16px; padding-bottom: 32px; }
+.nz-wb-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.nz-key { display: inline-block; width: 16px; height: 2px; background: var(--nz-line-strong); }
+.nz-key-red { background: var(--nz-danger); }

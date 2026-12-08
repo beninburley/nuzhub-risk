@@ -1,3 +1,34 @@
+# Nuzhub Risk
+
+A Nuzlocke fight planner built on the [Run & Bun damage calc](https://github.com/ForwardFeed/runbuncalc)
+(itself a fork of the Smogon / Honko calc, MIT licensed).
+
+**Status: layout prototype.** The planner layout (fight bar, turn timeline, risk tooltips, turn row,
+whiteboard view) is in place around the full, working calc. Every risk number, AI odds value and the
+sample turns are placeholders until the risk engine is built.
+
+## Run it locally
+
+Needs Node.js (any recent version). No `npm install` is required for the UI.
+
+```sh
+npm run dev
+```
+
+Then open http://localhost:8080. `npm run dev` copies `src/` into `dist/` and starts a small static
+server (`serve.js`). Pass another port with `node serve.js 3001`.
+
+## Where things are
+
+- `src/index.template.html`: the page. The calc's markup is unchanged inside the "Damage calculator" card;
+  the planner sections sit above it and the box / opponent teams below it.
+- `src/css/nuzhub.css`: the Nuzhub theme (dark, emerald, Plus Jakarta Sans), loaded after the calc's CSS.
+- `src/js/nuzhub_planner.js`: the planner layer. It reads the calc's DOM and drives it through the calc's own
+  controls, so the damage engine is untouched.
+- Edit files in `src/`, never in `dist/` (the build overwrites it).
+
+---
+
 # Pokémon Damage Calculator
 
 ![Test Status](https://github.com/smogon/damage-calc/workflows/Tests/badge.svg)

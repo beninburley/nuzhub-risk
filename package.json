@@ -35,6 +35,8 @@
     "terser": "^5.15.1"
   },
   "scripts": {
+    "dev": "node build view && node serve.js",
+    "ui": "node build view",
     "lint": "subpkg run lint && eslint --cache src --ext js",
     "fix": "subpkg run fix && eslint --fix src --ext js",
     "compile": "subpkg run compile && node build view",
