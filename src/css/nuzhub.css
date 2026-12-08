@@ -322,7 +322,7 @@ html, body.nz {
 }
 .nz-board.nz-dragging { cursor: grabbing; }
 .nz-board-canvas { position: absolute; left: 0; top: 0; width: 1400px; height: 700px; }
-.nz-wire { position: absolute; border-radius: 2px; }
+.nz-wire { position: absolute; border-radius: 2px; background: var(--nz-line-strong); }
 .nz-node { position: absolute; width: 200px; height: 140px; box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
 .nz-node.nz-dead { background: var(--nz-fainted); border: 2px solid var(--nz-danger); }
 .nz-node.nz-dead .nz-turn-result { color: var(--nz-fainted-ink); }
@@ -333,3 +333,17 @@ html, body.nz {
 .nz-wb-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .nz-key { display: inline-block; width: 16px; height: 2px; background: var(--nz-line-strong); }
 .nz-key-red { background: var(--nz-danger); }
+
+/* ---------- real turns ---------- */
+.nz-turn { cursor: pointer; }
+.nz-turn.nz-dead { background: var(--nz-fainted); border: 2px solid var(--nz-danger); }
+.nz-turn.nz-dead .nz-turn-result { color: var(--nz-fainted-ink); }
+.nz-turn.nz-editing { border: 2px solid var(--nz-warning); }
+.nz-next.nz-editing-next { border-color: var(--nz-warning); }
+.nz-next { cursor: default; }
+.nz-wire.nz-wire-dead { background: var(--nz-danger) !important; }
+.nz-linepick select { min-height: 32px; font: 600 13px/18px var(--nz-font); max-width: 220px; }
+.nz-preview[hidden] { display: none; }
+.nz-empty-track { align-self: center; padding: 0 12px; max-width: 360px; }
+.nz-node { cursor: pointer; }
+.nz-node.nz-node-tip { box-shadow: 0 0 0 2px var(--nz-info); }

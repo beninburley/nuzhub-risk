@@ -12,7 +12,7 @@
     <link type="text/css" rel="stylesheet" href="./css/main.css?0ceec726" />
     <link type="text/css" rel="stylesheet" href="./css/vendor/bootstrap.css" />
     <link type="text/css" rel="stylesheet" href="./css/dark-theme.css" id="dark-theme-styles">
-    <link type="text/css" rel="stylesheet" href="./css/nuzhub.css?414efbeb" />
+    <link type="text/css" rel="stylesheet" href="./css/nuzhub.css?0e48945f" />
     <script>
         // Nuzhub Risk is dark-only: keep the calc's own dark styles switched on.
         localStorage.setItem('darkTheme', 'true');
@@ -28,8 +28,8 @@
         <a href="https://bkewps.pythonanywhere.com/" target="_blank" rel="noopener">Nuzhub tracker</a>
     </nav>
     <div class="nz-header-actions">
-        <button type="button" class="nz-btn" id="nz-import-tree" title="Coming soon"><svg class="nz-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Import tree</button>
-        <button type="button" class="nz-btn" id="nz-export-tree" title="Coming soon"><svg class="nz-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 8 5-5 5 5"></path><path d="M5 21h14"></path></svg>Export tree</button>
+        <button type="button" class="nz-btn" id="nz-import-tree" title="Open a saved plan (.json)"><svg class="nz-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Import tree</button>
+        <button type="button" class="nz-btn" id="nz-export-tree" title="Save this plan as a .json file"><svg class="nz-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 8 5-5 5 5"></path><path d="M5 21h14"></path></svg>Export tree</button>
         <button type="button" class="nz-btn" id="nz-import-box" title="Jump to the calc's import box">Import box</button>
     </div>
 </header>
@@ -44,12 +44,12 @@
         <div class="nz-vr" aria-hidden="true"></div>
         <div class="nz-stat">
             <p class="nz-ov">Loss chance</p>
-            <span class="nz-big nz-ink-good" id="nz-loss">1.8%</span>
+            <span class="nz-big" id="nz-loss">&ndash;</span>
             <span class="nz-muted nz-cap">whole fight, this line</span>
         </div>
         <div class="nz-stat">
             <p class="nz-ov">Any death</p>
-            <span class="nz-big nz-ink-bad" id="nz-anydeath">26%</span>
+            <span class="nz-big" id="nz-anydeath">&ndash;</span>
             <span class="nz-muted nz-cap">at least one faint</span>
         </div>
         <div class="nz-deaths">
@@ -58,24 +58,26 @@
         </div>
         <div class="nz-linepick">
             <p class="nz-ov">Line</p>
-            <button type="button" class="nz-btn nz-btn-sunken">Main line<span class="nz-muted">&middot; 2 branches</span><svg class="nz-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <label><span class="nz-sr">Line</span><select id="nz-line"><option>Main line</option></select></label>
         </div>
-        <span class="nz-preview" title="Risk math is not built yet: these numbers are layout placeholders.">Preview numbers</span>
+        <span class="nz-preview" id="nz-calc-status" hidden>Calculating&hellip;</span>
     </section>
 
     <section class="nz-card nz-plan" aria-label="Planning bar">
         <div class="nz-plan-head">
             <h2>Timeline</h2>
-            <span class="nz-muted">Main line &middot; hover a turn for its risk breakdown</span>
+            <span class="nz-muted" id="nz-plan-hint">Hover a turn for its risk breakdown &middot; click it to load it into the calc</span>
             <div class="nz-plan-actions">
-                <button type="button" class="nz-btn" title="Coming soon"><svg class="nz-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="9" r="3"></circle><path d="M6 9v6"></path><path d="M18 12a6 6 0 0 1-6 6H9"></path></svg>Branch</button>
+                <button type="button" class="nz-btn" id="nz-branch" title="Pick an earlier turn, then lock in a different play as a new branch" disabled><svg class="nz-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="9" r="3"></circle><path d="M6 9v6"></path><path d="M18 12a6 6 0 0 1-6 6H9"></path></svg>Branch</button>
+                <input type="file" id="nz-tree-file" accept=".json,application/json" hidden />
+                <button type="button" class="nz-btn" id="nz-reset" title="Start over from the Pok&eacute;mon in the calc now">Reset</button>
                 <button type="button" class="nz-btn" id="nz-open-wb"><svg class="nz-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg>Whiteboard</button>
             </div>
         </div>
         <div class="nz-track-wrap">
             <div class="nz-track" id="nz-timeline">
                 <div class="nz-next" id="nz-next">
-                    <div class="nz-turn-top"><span class="nz-turn-title" id="nz-next-title">Turn 5 &middot; planning</span><span class="nz-chip nz-risk-md">9%</span></div>
+                    <div class="nz-turn-top"><span class="nz-turn-title" id="nz-next-title">Turn 1 &middot; planning</span><span class="nz-chip" id="nz-next-risk"></span></div>
                     <label class="nz-next-ai"><span class="nz-muted nz-small" id="nz-ai-label">Opponent will most likely use</span>
                         <select id="nz-ai-move"></select></label>
                     <span class="nz-muted nz-small" id="nz-ai-also"></span>
@@ -1969,7 +1971,9 @@
     <script type="text/javascript" src="./js/shared_controls.js?6b91bbd9"></script>
     <script type="text/javascript" src="./js/index_randoms_controls.js?e53c78dc"></script>
     <script type="text/javascript" src="./js/moveset_import.js?c4eafe8c"></script>
-    <script type="text/javascript" src="./js/nuzhub_planner.js?ac454c44"></script>
+    <script type="text/javascript" src="./js/data/nz_moves.js?aef46d7f"></script>
+    <script type="text/javascript" src="./js/nz_engine.js?d1167ee8"></script>
+    <script type="text/javascript" src="./js/nuzhub_planner.js?ca3031b1"></script>
 </div>
 
 <div class="credits">Nuzhub Risk is a fork of the Run &amp; Bun calc (modified by ForwardFeed). Originally created by Honko, maintained by Austin and Kris, special thanks to Hzla. MIT licensed.

@@ -3,9 +3,12 @@
 A Nuzlocke fight planner built on the [Run & Bun damage calc](https://github.com/ForwardFeed/runbuncalc)
 (itself a fork of the Smogon / Honko calc, MIT licensed).
 
-**Status: layout prototype.** The planner layout (fight bar, turn timeline, risk tooltips, turn row,
-whiteboard view) is in place around the full, working calc. Every risk number, AI odds value and the
-sample turns are placeholders until the risk engine is built.
+Plan a gym or trainer fight turn by turn. Lock in a move, the opponent's most likely reply is filled in,
+and the planner plays the turn, carries HP, boosts, status and items forward, and loads the result into the
+calc. Click any earlier turn to change it or branch from it. Each turn shows the exact chance one of your
+Pokémon faints, with a breakdown of where that risk comes from (crits, damage rolls, AI choice, misses,
+secondary effects, speed ties). The fight bar shows the death chance per Pokémon and the loss chance for
+the whole line.
 
 ## Run it locally
 
@@ -23,8 +26,12 @@ server (`serve.js`). Pass another port with `node serve.js 3001`.
 - `src/index.template.html`: the page. The calc's markup is unchanged inside the "Damage calculator" card;
   the planner sections sit above it and the box / opponent teams below it.
 - `src/css/nuzhub.css`: the Nuzhub theme (dark, emerald, Plus Jakarta Sans), loaded after the calc's CSS.
-- `src/js/nuzhub_planner.js`: the planner layer. It reads the calc's DOM and drives it through the calc's own
-  controls, so the damage engine is untouched.
+- `src/js/nuzhub_planner.js`: the planner UI (timeline, turn row, plan tree, whiteboard, export/import).
+- `src/js/nz_engine.js`: the battle engine. Turn resolution as exact probability distributions (no simulation),
+  the Run & Bun AI move scoring (from the community AI document for R&B 1.07) and the post-KO switch-in
+  scoring. Damage always comes from the calc's own `calc.calculate`. Judgement calls live in `NZE.CONFIG`.
+- `src/js/data/nz_moves.js`: accuracy, crit ratio, secondary effects and other move data the calc does not
+  carry, generated from Pokémon Showdown's move data (MIT).
 - Edit files in `src/`, never in `dist/` (the build overwrites it).
 
 ---
